@@ -411,10 +411,11 @@
     {file:'tracks/executive-suite-view.mp3',    title:'Executive Suite View',    dur:179},
     {file:'tracks/morning-in-the-atrium.mp3',   title:'Morning in the Atrium',   dur:179},
     // 2026-12-01: 4 Gemini Lyria tracks, one written for each station's mood
-    {file:'tracks/late-shift-neon.mp3',     title:'Late Shift Neon',     dur:175},
-    {file:'tracks/steam-on-the-window.mp3', title:'Steam on the Window', dur:171},
-    {file:'tracks/low-tide-letters.mp3',    title:'Low Tide Letters',    dur:174},
-    {file:'tracks/ember-and-pine.mp3',      title:'Ember and Pine',      dur:174},
+    // img = real cover art (covers/*.jpg); pal = which page colors go with it
+    {file:'tracks/late-shift-neon.mp3',     title:'Late Shift Neon',     dur:175, img:'covers/late-shift-neon.jpg',     pal:'night'},
+    {file:'tracks/steam-on-the-window.mp3', title:'Steam on the Window', dur:171, img:'covers/steam-on-the-window.jpg', pal:'coffee'},
+    {file:'tracks/low-tide-letters.mp3',    title:'Low Tide Letters',    dur:174, img:'covers/low-tide-letters.jpg',    pal:'sunset'},
+    {file:'tracks/ember-and-pine.mp3',      title:'Ember and Pine',      dur:174, img:'covers/ember-and-pine.jpg',      pal:'forest'},
     // one theme song per scene; picking the scene plays it first
     {file:'tracks/gridlocked-horizon.mp3',        title:'Gridlocked Horizon',        dur:178, scene:'city'},
     {file:'tracks/table-by-the-window.mp3',       title:'Table by the Window',       dur:180, scene:'cafe'},
@@ -699,7 +700,8 @@
   function cover(t){
     var h = 7;
     for (var i = 0; i < t.title.length; i++) h = (h * 31 + t.title.charCodeAt(i)) >>> 0;
-    var p = PAL[t.scene ? SCENE_PAL[t.scene] : PAL_KEYS[h % PAL_KEYS.length]];
+    var p = PAL[t.pal || (t.scene ? SCENE_PAL[t.scene] : PAL_KEYS[h % PAL_KEYS.length])];
+    if (t.img) return { p: p, art: 'url("' + t.img + '")' };
     var x1 = 15 + h % 30, y1 = 55 + (h >> 3) % 30, r1 = 14 + (h >> 5) % 10;
     var x2 = 55 + (h >> 7) % 30, y2 = 15 + (h >> 9) % 30, r2 = 22 + (h >> 11) % 14, ang = 120 + (h >> 13) % 80;
     return { p: p, art:
@@ -765,7 +767,9 @@
   function setMeta(){
     if (!('mediaSession' in navigator)) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: current().title, artist: 'Custombiztool Focus Radio', album: STATION });
+      var md = { title: current().title, artist: 'Custombiztool Focus Radio', album: STATION };
+      if (current().img) md.artwork = [{ src: new URL(current().img, location.href).href, sizes: '720x720', type: 'image/jpeg' }];
+      navigator.mediaSession.metadata = new MediaMetadata(md);
     } catch(e) {}
   }
   if ('mediaSession' in navigator) {
