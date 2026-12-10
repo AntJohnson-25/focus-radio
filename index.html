@@ -401,15 +401,15 @@
 (function(){
   'use strict';
   var TRACKS = [
-    {file:'tracks/cala-salada-sunrise.mp3', title:'Cala Salada Sunrise', dur:182},
-    {file:'tracks/quarterly-horizon.mp3',   title:'Quarterly Horizon',   dur:178},
-    {file:'tracks/slow-coffee-morning.mp3', title:'Slow Coffee Morning', dur:176},
-    {file:'tracks/cold-coffee-on-the-sill.mp3', title:'Cold Coffee On The Sill', dur:172},
-    {file:'tracks/rain-against-the-glass.mp3',  title:'Rain Against The Glass',  dur:178},
-    {file:'tracks/saltwater-drift.mp3',         title:'Saltwater Drift',         dur:171},
-    {file:'tracks/ocean-drive-midnight.mp3',    title:'Ocean Drive Midnight',    dur:179},
-    {file:'tracks/executive-suite-view.mp3',    title:'Executive Suite View',    dur:179},
-    {file:'tracks/morning-in-the-atrium.mp3',   title:'Morning in the Atrium',   dur:179},
+    {file:'tracks/cala-salada-sunrise.mp3', title:'Cala Salada Sunrise', dur:182, img:'covers/cala-salada-sunrise.jpg', pal:'ocean'},
+    {file:'tracks/quarterly-horizon.mp3',   title:'Quarterly Horizon',   dur:178, img:'covers/quarterly-horizon.jpg', pal:'clay'},
+    {file:'tracks/slow-coffee-morning.mp3', title:'Slow Coffee Morning', dur:176, img:'covers/slow-coffee-morning.jpg', pal:'coffee'},
+    {file:'tracks/cold-coffee-on-the-sill.mp3', title:'Cold Coffee On The Sill', dur:172, img:'covers/cold-coffee-on-the-sill.jpg', pal:'violet'},
+    {file:'tracks/rain-against-the-glass.mp3',  title:'Rain Against The Glass',  dur:178, img:'covers/rain-against-the-glass.jpg', pal:'ocean'},
+    {file:'tracks/saltwater-drift.mp3',         title:'Saltwater Drift',         dur:171, img:'covers/saltwater-drift.jpg', pal:'mint'},
+    {file:'tracks/ocean-drive-midnight.mp3',    title:'Ocean Drive Midnight',    dur:179, img:'covers/ocean-drive-midnight.jpg', pal:'night'},
+    {file:'tracks/executive-suite-view.mp3',    title:'Executive Suite View',    dur:179, img:'covers/executive-suite-view.jpg', pal:'violet'},
+    {file:'tracks/morning-in-the-atrium.mp3',   title:'Morning in the Atrium',   dur:179, img:'covers/morning-in-the-atrium.jpg', pal:'forest'},
     // 2026-12-01: 4 Gemini Lyria tracks, one written for each station's mood
     // img = real cover art (covers/*.jpg); pal = which page colors go with it
     {file:'tracks/late-shift-neon.mp3',     title:'Late Shift Neon',     dur:175, img:'covers/late-shift-neon.jpg',     pal:'night'},
@@ -421,10 +421,10 @@
     {file:'tracks/fireside-swing.mp3',       title:'Fireside Swing',       dur:178, img:'covers/fireside-swing.jpg',       pal:'coffee'},
     {file:'tracks/sleigh-bell-boom-bap.mp3', title:'Sleigh Bell Boom Bap', dur:170, img:'covers/sleigh-bell-boom-bap.jpg', pal:'night'},
     // one theme song per scene; picking the scene plays it first
-    {file:'tracks/gridlocked-horizon.mp3',        title:'Gridlocked Horizon',        dur:178, scene:'city'},
-    {file:'tracks/table-by-the-window.mp3',       title:'Table by the Window',       dur:180, scene:'cafe'},
-    {file:'tracks/copper-sand-horizon.mp3',       title:'Copper Sand Horizon',       dur:175, scene:'beach'},
-    {file:'tracks/where-the-timber-breathes.mp3', title:'Where the Timber Breathes', dur:170, scene:'forest'}
+    {file:'tracks/gridlocked-horizon.mp3',        title:'Gridlocked Horizon',        dur:178, img:'covers/gridlocked-horizon.jpg', scene:'city'},
+    {file:'tracks/table-by-the-window.mp3',       title:'Table by the Window',       dur:180, img:'covers/table-by-the-window.jpg', scene:'cafe'},
+    {file:'tracks/copper-sand-horizon.mp3',       title:'Copper Sand Horizon',       dur:175, img:'covers/copper-sand-horizon.jpg', scene:'beach'},
+    {file:'tracks/where-the-timber-breathes.mp3', title:'Where the Timber Breathes', dur:170, img:'covers/where-the-timber-breathes.jpg', scene:'forest'}
   ];
   var STATION = 'Focus Mix';
   var STORE = 'focusRadio.v1';
